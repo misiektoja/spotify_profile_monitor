@@ -95,7 +95,7 @@ The tool supports four methods for obtaining a Spotify access token.
 
 Public playlist details use an automatic backend. If working OAuth app credentials are configured, the tool first preserves the legacy Web API behavior. If Spotify returns a restricted response or if no app credentials are configured, the tool retrieves public playlist metadata and contents through the Spotify web-player service. The web backend discovers the current persisted-query hash automatically and does not require a Spotify app or Premium subscription.
 
-> **OAuth app guidance:** Spotify restricted new Development Mode apps created on or after February 11, 2026. Some older apps have been observed to retain the legacy endpoint access used by this tool, but creation date alone does not guarantee compatibility. Configure `oauth_app` only if you already have an app which you have verified still works. If it returns HTTP 403 then remove the OAuth app credentials and let the automatic web backend handle public playlists. See Spotify's [official migration guide](https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide).
+> **OAuth app guidance:** Spotify restricted new Personal tier apps (formerly Development Mode) created on or after February 11, 2026. Some older apps have been observed to retain the legacy endpoint access used by this tool, but creation date alone does not guarantee compatibility. Configure `oauth_app` only if you already have an app which you have verified still works. If it returns HTTP 403 then remove the OAuth app credentials and let the automatic web backend handle public playlists. See Spotify's [official migration guide](https://developer.spotify.com/personal/documentation/web-api/references/changes/february-2026).
 
 The token source method can be configured via the `TOKEN_SOURCE` configuration option or the `--token-source` flag.
 
@@ -115,7 +115,7 @@ Since version 3.1, due to Spotify restrictions introduced on December 22, 2025, 
 
 Relies on the official Spotify Web API Client Credentials flow. This mode is retained for existing apps which still have verified access to the legacy endpoints. It is not required for `cookie` or `client` mode and is not recommended for a new setup.
 
-As a standalone token source it can monitor other users only when the existing app still retains the removed `GET /users/{id}` access. New Development Mode apps cannot use this workflow. The following features are also **not** supported:
+As a standalone token source it can monitor other users only when the existing app still retains the removed `GET /users/{id}` access. New Personal tier apps cannot use this workflow. The following features are also **not** supported:
 - viewing the list of followers/followings
 - accessing the followings count (only the followers count is tracked; **post-Feb 2026**: followers count also not available)
 - getting the list of recently played artists
@@ -133,7 +133,7 @@ OAuth does not supply follower lists or followed-user lists. Followings in this 
 
 Private playlists can be listed with the required playlist scopes. Playlist contents use the current `/items` endpoint and accept both current and older response fields. An older `/tracks` endpoint is tried if the app does not expose the current route. A restriction on one playlist does not disable OAuth reads for other playlists. Restricted playlists use the web-player fallback and their OAuth access is checked again after five minutes.
 
-In Development Mode, Spotify limits playlist contents to playlists the authorized user owns or collaborates on and removes other-user profile/listing endpoints. The app owner must have Premium. These are app-mode restrictions, not a reason to assume every OAuth endpoint is unavailable. See [Spotify's migration guide](https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide). Use `cookie` or `client` for monitoring other users.
+On the Personal tier, Spotify limits playlist contents to playlists the authorized user owns or collaborates on and removes other-user profile/listing endpoints. The app owner must have Premium. These are tier restrictions, not a reason to assume every OAuth endpoint is unavailable. See [Spotify's migration guide](https://developer.spotify.com/personal/documentation/web-api/references/changes/february-2026). Use `cookie` or `client` for monitoring other users.
 
 If no method is specified, the tool defaults to the `cookie` method.
 
@@ -296,7 +296,7 @@ Advanced options are available for further customization - refer to the configur
 
 OAuth app credentials are not required for public playlist retrieval. This section is retained only for users who already have a verified legacy-compatible app or want to test standalone Client Credentials behavior.
 
-Do not create a new Spotify app solely for `spotify_profile_monitor`. Apps created under the current Development Mode restrictions cannot provide the removed public user endpoints needed for standalone monitoring of other users.
+Do not create a new Spotify app solely for `spotify_profile_monitor`. Apps created under the current Personal tier restrictions cannot provide the removed public user endpoints needed for standalone monitoring of other users.
 
 If you already have a working existing app:
 
