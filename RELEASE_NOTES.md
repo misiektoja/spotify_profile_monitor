@@ -2,6 +2,14 @@
 
 This is a high-level summary of the most important changes.
 
+# Changes in 4.1.3 (TBD)
+
+Version **4.1.3** uses Spotify's new **Personal tier** name for Spotify apps and links to Spotify's current developer guides.
+
+**Features and improvements**:
+
+- **IMPROVE:** **Spotify Personal tier wording** - Spotify renamed Development Mode apps to the **Personal tier** on 8 December 2026. The OAuth documentation now uses the new name and OAuth recovery messages link to Spotify's current app guide. `oauth_app` and `oauth_user` work as before
+
 # Changes in 4.1.2 (22 Nov 2026)
 
 Version **4.1.2** adds official support for **Python 3.15**. It also keeps generated recovery commands usable when their arguments match stored credentials. Settings advice explains which options need repeating and Doctor keeps them in its monitoring command.
